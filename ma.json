@@ -1,0 +1,59 @@
+[
+    {
+        "id":1,
+        "name":"laptop",
+        "categary":"laptop",
+        "price": 3000,
+        "discription":"buhat acha hai foran khareed lo warna khatam ho jayga",
+        "stock":2,
+        "img":"https://images.pexels.com/photos/2047905/pexels-photo-2047905.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    },
+    {
+       
+        "id":2,
+        "name":"laptop",
+        "categary":"mobile",
+        "price": 3000,
+        "discription":"buhat acha hai foran khareed lo warna khatam ho jayga",
+        "img": "https://media.istockphoto.com/id/1394988455/photo/laptop-with-a-blank-screen-on-a-white-background.webp?s=1024x1024&w=is&k=20&c=1JQYD-7e9EfVR4LCekw-NvYxyX23U81k-TRFJ70SXqY=",
+        "stock":5
+    },
+    {
+        "id":3,
+        "name":"tshirt",
+        "categary":"clothes",
+        "price": 3000,
+        "discription":"buhat acha hai foran khareed lo warna khatam ho jayga",
+        "stock":9,
+        "img": "https://images.pexels.com/photos/991509/pexels-photo-991509.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    },
+    {
+        "id":4,
+        "name":"airnud",
+        "categary":"elecronics",
+        "price": 3000,
+        "discription":"an khareed lo warna khatam ho jayga",
+        "img": "2.ppg",
+        "stock":30
+    },
+
+{
+    "id":5,
+    "name":"cap",
+    "categary":"wear",
+    "price": 30,
+    "discription":"an khareed lo warna khatam ho jayga",
+    "img": "1.png",
+    "stock":50
+},
+{
+    "id":6,
+    "name":"hat",
+    "categary":"wear",
+    "price": 50,
+    "discription":"an khareed lo warna khatam ho jayga",
+    "img": "1.png",
+    "stock":52
+}
+
+]

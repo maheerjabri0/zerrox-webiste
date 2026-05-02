@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="amazon.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="navlogo border">
+          <div class="logo">zerrox</div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-button"
+          class="mobile-menu-button"
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="panel-ops border">
+          <a href="index.html">home</a>
+          <a href="contact.html">contact</a>
+          <a href="about.html">about us</a>
+          <a href="cart.html"
+            ><i class="fa-solid fa-cart-shopping" id="cart-icon"></i
+          ></a>
+        </div>
+      </div>
+    </header>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div id="sidebar-menu" class="sidebar-menu">
+      <div class="sidebar-header">
+        <div class="logo">zerrox</div>
+        <button
+          id="close-sidebar"
+          class="close-sidebar"
+          aria-label="Close menu"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="sidebar-links">
+        <a href="index.html"> <i class="fa-solid fa-home"></i> Home </a>
+        <a href="contact.html">
+          <i class="fa-solid fa-envelope"></i> Contact
+        </a>
+        <a href="about.html">
+          <i class="fa-solid fa-info-circle"></i> About Us
+        </a>
+        <a href="cart.html"> <i class="fa-solid fa-cart-shopping"></i> Cart </a>
+      </div>
+    </div>
+
+    <main>
+      <div class="cart-items-container">
+        <h1>Your Cart</h1>
+        <div id="cart-items">
+          <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total" id="cart-total">Total: $0</div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-logo">zerrox</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 zerrox. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Cart page logic: display cart items from localStorage -->
+    <script>
+      fetch("./ma.json")
+        .then((response) => response.json())
+        .then((products) => {
+          let cart = JSON.parse(localStorage.getItem("cartproductLS")) || [];
+          const cartContainer = document.querySelector(".cart-items-container");
+          const cartItemsDiv = document.getElementById("cart-items");
+          const cartTotalElement = document.getElementById("cart-total");
+          let total = 0;
+          if (cart.length === 0) {
+            cartItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+            cartTotalElement.textContent = "Total: $0";
+          } else {
+            for (let i = 0; i < cart.length; i += 3) {
+              const id = cart[i];
+              const quantity = parseInt(cart[i + 1]);
+              const price = parseFloat(cart[i + 2]);
+              const product = products.find((p) => p.id == id);
+              if (!product) continue;
+              const itemDiv = document.createElement("div");
+              itemDiv.className = "cart-item";
+              itemDiv.innerHTML = `
+                <img src="${product.img}" alt="${product.name}">
+                <div class="cart-item-info">
+                  <h3>${product.name}</h3>
+                  <p>${product.discription}</p>
+                  <p>Quantity: ${quantity}</p>
+                </div>
+                <div class="cart-item-price">$${price.toFixed(2)}</div>
+              `;
+              total += price;
+              cartItemsDiv.appendChild(itemDiv);
+            }
+            cartTotalElement.textContent = `Total: $${total.toFixed(2)}`;
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="amazon.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="navlogo border">
+          <div class="logo">zerrox</div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-button"
+          class="mobile-menu-button"
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="panel-ops border">
+          <a href="index.html">home</a>
+          <a href="contact.html">contact</a>
+          <a href="about.html">about us</a>
+          <a href="cart.html"
+            ><i class="fa-solid fa-cart-shopping" id="cart-icon"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar menu -->
+    <div id="sidebar-menu" class="sidebar-menu">
+      <div class="sidebar-header">
+        <div class="logo">zerrox</div>
+        <button
+          id="close-sidebar"
+          class="close-sidebar"
+          aria-label="Close menu"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="sidebar-links">
+        <a href="index.html"> <i class="fa-solid fa-home"></i> Home </a>
+        <a href="contact.html">
+          <i class="fa-solid fa-envelope"></i> Contact
+        </a>
+        <a href="about.html">
+          <i class="fa-solid fa-info-circle"></i> About Us
+        </a>
+        <a href="cart.html"> <i class="fa-solid fa-cart-shopping"></i> Cart </a>
+      </div>
+    </div>
+
+    <hero>
+      <div class="img-hero">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="./image/banner/banner-1.jpg" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="./image/banner/banner-2.jpg" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="./image/banner/banner-3.jpg" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="./image/banner/banner-4.jpg" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="./image/banner/banner-5.jpg" alt="" />
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-scrollbar"></div>
+        </div>
+      </div>
+    </hero>
+
+    <div class="productcontainer">
+      <template id="shop-template">
+        <a class="product-link" href="product.html">
+          <div class="card" id="cardvalue">
+            <div class="shop">
+              <span class="product-categary"></span>
+              <img class="product-img" src="/placeholder.svg" alt="" />
+              <h2 class="product-name"></h2>
+              <p class="product-desc"></p>
+              <p class="product-price"></p>
+              <div class="product-stockelement">
+                <p class="product-properties">In Stock</p>
+                <p class="product-stock"></p>
+              </div>
+              <div class="product-quantityelement">
+                <p class="product-properties">quantity</p>
+                <div class="stockelement">
+                  <button class="increment">+</button>
+                  <p class="product-quantity">1</p>
+                  <button class="decrement">-</button>
+                </div>
+              </div>
+              <button class="addtocartbtn">
+                <i class="fa-solid fa-cart-shopping"></i> add to Cart
+              </button>
+            </div>
+          </div>
+        </a>
+      </template>
+    </div>
+    <!-- 
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+  console.log("Product ID:", productId);
+  p
+
+  // Phir ID ke basis pe detail fetch karo
+</script> -->
+
+    <script src="script.js"></script>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-logo">zerrox</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 zerrox. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
